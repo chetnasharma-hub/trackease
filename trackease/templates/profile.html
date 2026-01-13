@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% if messages %}
+  {% for m in messages %}
+    <div class="alert alert-{{ m.tags }} alert-dismissible fade show shadow-sm small-message m-2 w-50 " role="alert">
+      <p class="m-0">{{ m }}</p>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="container py-4">
+
+
+<div class="card shadow-sm border-0 mb-4 p-3">
+  <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+
+    <div class="text-center">
+      {% if profile.profile_pic %}
+      <img src="{{ profile.profile_pic.url }}" class="rounded-circle border border-2" alt="Profile Image" width="120" height="120">
+      {% else %}
+      <i class="bi bi-person-circle fs-3"></i>
+      {% endif %}
+    </div>
+
+
+    <div class="flex-grow-1">
+      <h3 class="fw-bold mb-2">{{ profile.name }}</h3>
+      <p class="text-muted mb-1"><strong>Email:</strong> {{ profile.email }}</p>
+      <p class="text-muted mb-1"><strong>Phone:</strong> <span>+91 {{ profile.phone_number }} </span></p>
+      <p class="text-muted mb-0"><strong>Username:</strong> {{ profile.username }}</p>
+    </div>
+
+
+
+  </div>
+</div>
+
+  
+  <ul class="nav nav-tabs" id="profileTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" type="button" role="tab">History</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="edit-tab" data-bs-toggle="tab" data-bs-target="#edit" type="button" role="tab">Edit Profile</button>
+    </li>
+  </ul>
+
+
+  <div class="tab-content p-4 bg-white shadow-sm border-bottom border-start border-end" id="profileTabsContent">
+
+    <div class="tab-pane fade show active" id="history" role="tabpanel">
+      <h5 class="fw-bold mb-3">Your Recent Activity</h5>
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          Tracked Courier #123456
+          <span class="badge bg-primary rounded-pill">2 days ago</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          Updated profile information
+          <span class="badge bg-primary rounded-pill">1 week ago</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          Checked delivery status
+          <span class="badge bg-primary rounded-pill">1 month ago</span>
+        </li>
+      </ul>
+    </div>
+
+
+
+
+
+    <div class="tab-pane fade" id="edit" role="tabpanel">
+      <h5 class="fw-bold mb-3">Edit Profile</h5>
+      <form class="row g-3" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="col-md-6">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" name="name" value="{{ profile.name }}" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">User Name</label>
+          <input type="text" class="form-control" name="username" value="{{ profile.username }}" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" name="email" value="{{ profile.email }}" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Phone</label>
+          <input type="text" class="form-control" name="phone_number" value="{{ profile.phone_number }}" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Profile Picture</label>
+          <input type="file" name="profile_pic" class="form-control" />
+        </div>
+
+        <div class="col-12">
+          <button class="btn btn-success">Save Changes</button>
+        </div>
+      </form>
+    </div>
+
+
+
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+{% endblock %}

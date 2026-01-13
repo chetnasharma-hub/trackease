@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackEase</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        .bg {
+            background-image: url("{% static 'image/worldmap.webp' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            width: 100%;
+            filter: blur(6px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .content {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+           width: 350px;
+           height: auto;
+        }
+
+        .enter-btn {
+            padding: 12px 25px;
+            font-size: 18px;
+            color: black;
+            border: 2px solid black;
+            border-radius: 30px;
+            background: rgba(236, 223, 223, 0.15);
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-decoration: none;
+        }
+
+        .enter-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.07);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="content">
+    <img src="{% static 'image/logo.png' %}" alt="TrackEase Logo" class="logo">
+
+    {% if is_logged_in  %}
+        <a href="{% url 'home' %}" class="enter-btn">
+        Start Tracking
+    </a>
+    
+    {% else %}
+    <a href="#" class="enter-btn" data-bs-toggle="modal" data-bs-target="#trackModal">
+        Start Tracking
+    </a>
+    {% endif %}
+</div>
+
+
+{% if not is_logged_in %}
+<div class="modal fade" id="trackModal" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="exampleModal">Create an Account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <p class="text-center mb-3">Enter your details to start tracking parcels</p>
+
+       
+        <form method="POST" action="{% url 'register' %}">
+          {% csrf_token %}
+          {% if messages%} 
+          {%for m in messages%}
+          <div class="alert alert-{{m.tags}} alert-dismissible  w-50 m-2 fade show" role="alert"  >
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          <p>{{m}}</p>
+          {% endfor%}
+          {% endif %}
+
+          <div class="mb-3">
+            <input type="text" class="form-control" placeholder="User Name" name="username" required>
+          </div>
+
+          <div class="mb-3">
+            <input type="email" class="form-control" placeholder="Email Address" name="email" required>
+          </div>
+
+          <div class="mb-3">
+            <input type="password" class="form-control" placeholder="Password" name="password" required>
+          </div>
+
+          <div class="mb-3">
+            <input type="password" class="form-control" placeholder="Confirm Password" name="confirm_password" required>
+          </div>
+           <div class="mb-3">
+          <button type="submit" class="btn btn-primary w-100 py-2">Sign Up</button>
+          </div>
+          <div>
+            <a href="{% url 'home' %}" class="btn btn-primary w-100 py-2">Continue without Signing in</a>
+
+          </div>
+        </form>
+
+        <p class="text-center mt-3">
+          Already registered?
+          <a href="{% url 'login' %}" class="text-primary text-decoration-none">Log In</a>
+        </p>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Bootstrap 5.3 JS Bundle -->
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+</html>

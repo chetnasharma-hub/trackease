@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
+    <style>
+      body {
+        background-color: #f8f9fa; /* soft gray background */
+      }
+      .main {
+        max-width: 450px; /* restrict form width */
+        padding: 30px;
+        background: #ffffff; /* white form background */
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* subtle shadow */
+      }
+      h1 {
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-align: center;
+        color: #0d6efd; /* Bootstrap primary color */
+      }
+      #p1 {
+        text-align: center;
+        font-size: 0.95rem;
+        color: #6c757d;
+        margin-bottom: 25px;
+      }
+      .form-control {
+        border-radius: 5px;
+      }
+      .btn-primary {
+        border-radius: 5px;
+        font-weight: 500;
+      }
+      .alert {
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="d-flex justify-content-center align-items-center gap-5 vh-100">
+      <div>
+        <div>
+          <img src="{% static 'image/logo.png' %}" alt="Logo" height="70" />
+        </div>
+        <h5 class="fw-semibold mt-3">
+          Quick and reliable shipment tracking from <br />dispatch to doorstep.
+        </h5>
+      </div>
+      <div class="main">
+        <h1>Register</h1>
+        <p id="p1">Enter your credentials to make your account</p>
+
+        <form method="POST">
+          {% csrf_token %}
+        {% if messages %} 
+        {% for m in messages %}
+          <div class="alert alert-{{ m.tags }} alert-dismissible fade show shadow-sm small-message mt-2 w-100"
+          role="alert">
+          <p class="m-0">{{ m }}</p>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %} 
+        {% endif %}    
+          <div class="mb-3">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="User Name"
+              name="username"
+              required
+            />
+          </div>
+          
+          <div class="mb-3">
+            <input
+              type="email"
+              class="form-control"
+              placeholder="Email Address"
+              name="email"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <input
+              type="password"
+              class="form-control"
+              placeholder="Password"
+              name="password"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <input
+              type="password"
+              class="form-control"
+              placeholder="Confirm Password"
+              name="confirm_password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+  </body>
+</html>

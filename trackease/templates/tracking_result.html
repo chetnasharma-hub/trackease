@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container py-3">
+
+    <h2 class="fw-bold text-center mb-3"><img src="{% static 'image/logo.png' %}" alt="Logo" height="80"></h2>
+    <div><a href="{% url 'courier_detail' courier.pk %}" class="btn btn-primary text-white btn-outline-secondary mb-2">See Courier Details</a></div>
+    <div class="card shadow p-4">
+
+        <h4 class="mb-3">Tracking Number: {{ courier.courier_ref_id }}</h4>
+        <p><strong>Title:</strong> {{ courier.title }}</p>
+        <p><strong>Current Location:</strong> {{ courier.current_location }}</p>
+        <p><strong>Status:</strong> {{ courier.status|title }}</p>
+        <p><strong>Sender:</strong> {{ courier.sender|title }}</p>
+        <p><strong>Recipient:</strong> {{ courier.recipient|title }}</p>
+        <hr>
+
+        <div class="d-flex justify-content-between text-center gap-2">
+
+            <div>
+                <i class="bi bi-hourglass-split fs-2 {% if courier.status in 'processing shipped in_transit out_for_delivery delivered' %}text-warning{% endif %}"></i>
+                <p>Processing</p>
+            </div>
+
+            <div>
+                <i class="bi bi-box-seam fs-2 {% if courier.status in 'shipped in_transit out_for_delivery delivered' %}text-primary{% endif %}"></i>
+                <p>Shipped</p>
+            </div>
+
+            <div>
+                <i class="bi bi-truck fs-2 {% if courier.status in 'in_transit out_for_delivery delivered' %}text-primary{% endif %}"></i>
+                <p>In Transit</p>
+            </div>
+
+            <div>
+                <i class="bi bi-bicycle fs-2 {% if courier.status in 'out_for_delivery delivered' %}text-primary{% endif %}"></i>
+                <p>Out For Delivery</p>
+            </div>
+
+            <div>
+                <i class="bi bi-check-circle fs-2 {% if courier.status == 'delivered' %}text-success{% endif %}"></i>
+                <p>Delivered</p>
+            </div>
+
+        </div>
+
+        <hr>
+
+
+        <div class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 
+
+                {% if courier.status == 'processing' %}20%
+                {% elif courier.status == 'shipped' %}40%
+                {% elif courier.status == 'in_transit' %}60%
+                {% elif courier.status == 'out_for_delivery' %}80%
+                {% elif courier.status == 'delivered' %}100%
+                {% endif %}">
+            </div>
+        </div>
+        
+    
+    </div>
+    {% comment %} <iframe src="https://www.google.com/maps?q=New+Delhi+to+Punjab&output=embed" width="100%" height="450"
+        style="border:0">
+    </iframe> {% endcomment %}
+</div>
+{% endblock %}

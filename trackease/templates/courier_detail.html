@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-4">
+
+  <!-- Alerts -->
+  {% if messages %}
+    {% for m in messages %}
+      <div class="alert alert-{{ m.tags }} alert-dismissible fade show shadow-sm rounded-3 mb-3" role="alert">
+        {{ m }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- Page Title -->
+  <div class="mb-4">
+    <h2 class="fw-bold mb-1">📦 Courier Details</h2>
+    <p class="text-muted small mb-0">
+      Tracking ID: <span class="fw-semibold">{{ courier.courier_ref_id }}</span>
+    </p>
+  </div>
+
+  <!-- Main Card -->
+  <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+    <div class="row g-0">
+
+      <!-- LEFT -->
+      <div class="col-lg-8 p-4">
+        <h4 class="fw-semibold mb-2">
+          {{ courier.title }}
+        </h4>
+
+        <p class="text-muted mb-3">
+          {{ courier.description }}
+        </p>
+
+        <div class="row g-3 small">
+          <div class="col-sm-6">
+            <span class="text-muted">Status</span><br>
+            <span class="fw-semibold">{{ courier.status }}</span>
+          </div>
+
+          <div class="col-sm-6">
+            <span class="text-muted">Delivery Type</span><br>
+            <span class="fw-semibold">{{ courier.delivery_type }}</span>
+          </div>
+
+          <div class="col-sm-6">
+            <span class="text-muted">Distance</span><br>
+            <span class="fw-semibold">{{ courier.distance_km }} km</span>
+          </div>
+
+          <div class="col-sm-6">
+            <span class="text-muted">Weight</span><br>
+            <span class="fw-semibold">{{ courier.weight }} kg</span>
+          </div>
+
+          <div class="col-sm-6">
+            <span class="text-muted">Total Price</span><br>
+            <span class="fw-semibold">₹{{ courier.total_price }}</span>
+          </div>
+
+          <div class="col-sm-6">
+            <span class="text-muted">Created</span><br>
+            <span class="fw-semibold">{{ courier.created_at|date:"d M Y, H:i" }}</span>
+          </div>
+
+          <div class="col-12">
+            <span class="text-muted">Current Location</span><br>
+            <span class="fw-semibold">{{ courier.current_location }}</span>
+          </div>
+        </div>
+
+        {% if courier.courier_image %}
+          <div class="mt-4">
+            <img src="{{ courier.courier_image.url }}"
+              class="img-fluid rounded-3 shadow-sm"
+              style="max-width: 220px;">
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- RIGHT -->
+      <div class="col-lg-4 bg-light p-4">
+
+        <div class="accordion accordion-flush mb-4" id="detailsAccordion">
+
+          <!-- Sender -->
+          <div class="accordion-item bg-light">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed fw-semibold" type="button"
+                data-bs-toggle="collapse" data-bs-target="#sender">
+                Sender Details
+              </button>
+            </h2>
+            <div id="sender" class="accordion-collapse collapse" data-bs-parent="#detailsAccordion">
+              <div class="accordion-body small">
+                <strong>{{ courier.sender.sender_name }}</strong><br>
+                {{ courier.sender.sender_branch }}<br>
+                {{ courier.sender.sender_contact }} • {{ courier.sender.sender_pincode }}
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-light">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed fw-semibold" type="button"
+                data-bs-toggle="collapse" data-bs-target="#recipient">
+                Recipient Details
+              </button>
+            </h2>
+            <div id="recipient" class="accordion-collapse collapse" data-bs-parent="#detailsAccordion">
+              <div class="accordion-body small">
+                <strong>{{ courier.recipient.recipient_name }}</strong><br>
+                {{ courier.recipient.recipient_branch }}<br>
+                {{ courier.recipient.recipient_contact }} • {{ courier.recipient.recipient_pincode }}
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-3 text-secondary">
+              📧 Send Courier Details
+            </h6>
+
+            <form method="POST" action="{% url 'send_details' courier.courier_ref_id %}">
+              {% csrf_token %}
+              <div class="mb-3">
+                <input type="email"
+                  class="form-control form-control-lg"
+                  name="email"
+                  placeholder="example@email.com"
+                  required>
+              </div>
+
+              <button type="submit"
+                class="btn btn-primary w-100 rounded-pill py-2">
+                Send to Email
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
